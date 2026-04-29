@@ -3,192 +3,231 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexGen Aesthetics & Automations | AI Solutions</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+    <title>Nexgen Aesthetics | Premium Automation Agency</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; background-color: #0a0a0a; }
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
         
-        .gradient-bg {
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
-        }
-        
-        .glass-effect {
-            backdrop-filter: blur(20px);
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        :root {
+            --primary: #ff4b2b;
+            --secondary: #ff416c;
+            --glass: rgba(255, 255, 255, 0.05);
+            --dark: #050505;
         }
 
-        .glass-effect:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: #00d4ff;
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark);
+            color: white;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
         }
 
-        .electric-blue { color: #00d4ff; }
-        .bg-electric-blue { background-color: #00d4ff; }
-        
-        /* WhatsApp Floating Button */
-        .wa-float {
-            position: fixed;
-            width: 60px;
-            height: 60px;
-            bottom: 40px;
-            left: 40px;
-            background-color: #25d366;
-            color: #FFF;
-            border-radius: 50px;
-            text-align: center;
-            font-size: 30px;
-            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
-            z-index: 100;
+        /* Modern Navigation */
+        header {
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-        }
-        .wa-float:hover {
-            transform: scale(1.1);
-            background-color: #128c7e;
+            padding: 15px 8%;
+            background: rgba(0,0,0,0.9);
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass);
         }
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
+        .logo { font-size: 1.6rem; font-weight: 700; letter-spacing: 1px; color: white; }
+        .logo span { color: var(--primary); }
+
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
         }
-        .hero-float { animation: float 5s ease-in-out infinite; }
+        nav a:hover { color: var(--primary); }
+
+        /* Main Site Container */
+        #main-site { display: block; }
+
+        /* Hero Section */
+        .hero {
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background: radial-gradient(circle at center, #111 0%, #000 100%);
+        }
+
+        .hero h1 { font-size: 4rem; line-height: 1.1; margin: 0; background: linear-gradient(to right, #ff4b2b, #ff416c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: #888; margin: 25px 0; font-size: 1.1rem; max-width: 700px; line-height: 1.6; }
+
+        /* About / Content Section (Filling the Space) */
+        .intro-text {
+            padding: 60px 10%;
+            text-align: center;
+            background: #080808;
+        }
+        .intro-text h2 { color: var(--primary); font-size: 2rem; margin-bottom: 20px; }
+        .intro-text p { color: #aaa; font-size: 1.1rem; max-width: 900px; margin: 0 auto; line-height: 1.8; }
+
+        /* Services Grid with Glassmorphism */
+        .services { padding: 100px 8%; background: var(--dark); }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        
+        .service-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--glass);
+            padding: 50px 30px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            text-align: left;
+        }
+
+        .service-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .service-card i { color: var(--primary); margin-bottom: 20px; }
+        .service-card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .service-card p { color: #999; font-size: 0.95rem; line-height: 1.6; }
+
+        /* CTA Button */
+        .btn {
+            padding: 16px 40px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: 0.4s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; box-shadow: 0 10px 20px rgba(255, 75, 43, 0.3); }
+        .btn-primary:hover { transform: scale(1.05); box-shadow: 0 15px 30px rgba(255, 75, 43, 0.5); }
+
+        /* Booking Section */
+        #booking-page { display: none; height: 100vh; background: #000; }
+        .booking-header { padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass); }
+        iframe { width: 100%; height: calc(100vh - 80px); border: none; }
+
+        /* Footer */
+        footer { padding: 80px 8% 40px; background: #000; text-align: center; border-top: 1px solid var(--glass); }
+        .footer-socials { margin: 30px 0; }
+        .footer-socials a { color: #555; font-size: 1.8rem; margin: 0 20px; transition: 0.3s; }
+        .footer-socials a:hover { color: var(--primary); transform: scale(1.2); }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.8rem; }
+            nav { display: none; } /* Mobile menu simplified */
+            header { padding: 15px 5%; }
+        }
     </style>
 </head>
-<body class="text-white overflow-x-hidden">
+<body>
 
-    <a href="https://wa.me/923111042311" class="wa-float" target="_blank">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+    <div id="main-site">
+        <header>
+            <div class="logo">NEXGEN <span>AESTHETICS</span></div>
+            <nav>
+                <a href="#main-site">Home</a>
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="https://wa.me/923111042311" target="_blank">Contact</a>
+            </nav>
+            <a href="https://wa.me/923111042311" target="_blank" class="btn btn-primary" style="padding: 10px 25px; font-size: 0.8rem;">WHATSAPP NOW</a>
+        </header>
 
-    <nav class="fixed top-0 w-full z-50 glass-effect transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="text-2xl font-black electric-blue tracking-tighter">NEXGEN</div>
-            <div class="hidden md:flex space-x-10 font-medium text-sm uppercase tracking-widest">
-                <a href="#hero" class="hover:text-electric-blue transition-colors">Home</a>
-                <a href="#services" class="hover:text-electric-blue transition-colors">Services</a>
-                <a href="#process" class="hover:text-electric-blue transition-colors">Process</a>
+        <section class="hero">
+            <h1>The Future of Aesthetic <br>Business Automation</h1>
+            <p>We help aesthetic clinics and high-end brands scale by removing manual work and implementing AI-driven acquisition systems.</p>
+            <button onclick="toggleBooking()" class="btn btn-primary">RESERVE YOUR FREE AUDIT</button>
+        </section>
+
+        <section id="about" class="intro-text">
+            <h2>Elite Solutions for Elite Brands</h2>
+            <p>At Nexgen Aesthetics, we don't just provide services; we engineer success. Our mission is to bridge the gap between medical expertise and digital dominance. By leveraging advanced automation and bespoke lead generation, we ensure your calendar stays full while you focus on what you do best—delivering excellence.</p>
+        </section>
+
+        <section id="services" class="services">
+            <div class="section-title">
+                <h2>Our High-End Services</h2>
+                <p style="color: #666;">Tailored automation strategies for maximum ROI.</p>
             </div>
-            <button onclick="Calendly.showPopupWidget('https://calendly.com/nexgenaesthetics-agency/new-meeting');return false;" 
-                    class="bg-electric-blue text-black px-7 py-2.5 rounded-full font-bold text-sm hover:shadow-[0_0_20px_rgba(0,212,255,0.5)] transition-all">
-                BOOK DEMO
-            </button>
+            <div class="service-container">
+                <div class="service-card">
+                    <i class="fas fa-microchip fa-3x"></i>
+                    <h3>AI Systems Integration</h3>
+                    <p>Deploy custom AI chatbots and automated follow-up systems that talk to your leads 24/7, ensuring no patient is left behind.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-calendar-check fa-3x"></i>
+                    <h3>Automated Booking</h3>
+                    <p>A seamless, high-converting booking experience that syncs directly with your team's schedule and Google Sheets.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-bullseye fa-3x"></i>
+                    <h3>Precision Acquisition</h3>
+                    <p>Data-driven ad campaigns specifically designed for the aesthetic industry to bring in high-ticket clients consistently.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="logo">NEXGEN <span>AESTHETICS</span></div>
+            <p style="color: #666; margin-top: 10px;">Scaling Aesthetic Excellence Through Intelligence.</p>
+            <div class="footer-socials">
+                <a href="https://wa.me/923111042311" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.facebook.com/share/1D5XAAqeXV/" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/nexgenaesthetics.agency/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/nexgen-aesthetics-a06640391" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:nexgenaesthetics.agency@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p style="font-size: 0.8rem; color: #444;">&copy; 2026 Nexgen Aesthetics. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <div id="booking-page">
+        <div class="booking-header">
+            <div class="logo" style="font-size: 1.2rem;">SECURE <span>BOOKING</span></div>
+            <button onclick="toggleBooking()" style="background:none; color:var(--primary); border:none; cursor:pointer; font-weight:bold; font-size: 1rem;">← GO BACK</button>
         </div>
-    </nav>
+        <iframe src="https://script.google.com/macros/s/AKfycbzLQ81JeRefV1A9V2mQuH_dRxquiCij-Yc0cAfPDAHnlI1toKfPizBTqe1tFTWDwbWIIg/exec"></iframe>
+    </div>
 
-    <section id="hero" class="min-h-screen gradient-bg flex items-center justify-center pt-20 px-4 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto text-center relative z-10 hero-float">
-            <span class="inline-block px-4 py-1 border border-electric-blue text-electric-blue text-xs font-bold rounded-full mb-8 tracking-widest uppercase">
-                AI & Automation Agency
-            </span>
-            <h1 class="text-6xl md:text-8xl font-black mb-8 leading-none tracking-tighter text-white">
-                AESTHETICS<br><span class="electric-blue uppercase">Meets Automation</span>
-            </h1>
-            <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-12 font-light">
-                We build high-end digital experiences powered by intelligent AI to scale your business while you sleep.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-6 justify-center">
-                <button onclick="Calendly.showPopupWidget('https://calendly.com/nexgenaesthetics-agency/new-meeting');return false;" 
-                        class="bg-electric-blue text-black px-12 py-5 rounded-full font-black text-lg hover:shadow-electric-blue-glow transition-all">
-                    GET STARTED
-                </button>
-                <a href="https://wa.me/923111042311" class="bg-white/5 border border-white/10 hover:bg-white/10 px-12 py-5 rounded-full font-bold text-lg transition-all flex items-center justify-center">
-                    VIEW WORK
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section id="services" class="py-32 px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="mb-20">
-                <h2 class="text-4xl md:text-6xl font-black mb-4 uppercase">Our Expertise</h2>
-                <p class="text-electric-blue font-mono tracking-widest text-sm">/ SOLUTIONS FOR GROWTH</p>
-            </div>
+    <script>
+        function toggleBooking() {
+            var main = document.getElementById('main-site');
+            var book = document.getElementById('booking-page');
             
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="glass-effect p-10 rounded-[2rem] flex flex-col h-full">
-                    <div class="w-14 h-14 bg-electric-blue/10 rounded-2xl flex items-center justify-center mb-8">
-                        <i class="fas fa-palette text-2xl electric-blue"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4">Premium Web Design</h3>
-                    <p class="text-gray-400 leading-relaxed mb-8">Not just a website, but a high-converting digital asset tailored to your brand's unique aesthetics.</p>
-                    <div class="mt-auto flex items-center text-sm font-bold electric-blue uppercase tracking-widest">
-                        Explore <i class="fas fa-chevron-right ml-2 text-xs"></i>
-                    </div>
-                </div>
-
-                <div class="glass-effect p-10 rounded-[2rem] flex flex-col h-full">
-                    <div class="w-14 h-14 bg-electric-blue/10 rounded-2xl flex items-center justify-center mb-8">
-                        <i class="fas fa-robot text-2xl electric-blue"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4">AI Automations</h3>
-                    <p class="text-gray-400 leading-relaxed mb-8">Automate repetitive tasks with custom AI workflows, chatbots, and CRM integrations.</p>
-                    <div class="mt-auto flex items-center text-sm font-bold electric-blue uppercase tracking-widest">
-                        Explore <i class="fas fa-chevron-right ml-2 text-xs"></i>
-                    </div>
-                </div>
-
-                <div class="glass-effect p-10 rounded-[2rem] flex flex-col h-full">
-                    <div class="w-14 h-14 bg-electric-blue/10 rounded-2xl flex items-center justify-center mb-8">
-                        <i class="fas fa-bullhorn text-2xl electric-blue"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4">Lead Generation</h3>
-                    <p class="text-gray-400 leading-relaxed mb-8">Strategic ad campaigns and email funnels that deliver consistent, high-quality appointments.</p>
-                    <div class="mt-auto flex items-center text-sm font-bold electric-blue uppercase tracking-widest">
-                        Explore <i class="fas fa-chevron-right ml-2 text-xs"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer id="demo" class="py-24 px-6 border-t border-white/5">
-        <div class="max-w-7xl mx-auto text-center">
-            <h2 class="text-4xl md:text-7xl font-black mb-12 uppercase italic">Let's build<br>the future.</h2>
-            
-            <div class="flex flex-wrap justify-center gap-6 mb-20">
-                <button onclick="Calendly.showPopupWidget('https://calendly.com/nexgenaesthetics-agency/new-meeting');return false;" 
-                        class="bg-electric-blue text-black px-12 py-5 rounded-full font-black text-xl hover:shadow-electric-blue-glow transition-all uppercase">
-                    Book Strategy Call
-                </button>
-                <a href="https://wa.me/923111042311" class="bg-[#25d366] text-white px-12 py-5 rounded-full font-black text-xl hover:shadow-[0_0_20px_rgba(37,211,102,0.4)] transition-all flex items-center">
-                    <i class="fab fa-whatsapp mr-3"></i> WHATSAPP
-                </a>
-            </div>
-
-            <div class="grid md:grid-cols-3 items-center gap-10 pt-10 border-t border-white/5">
-                <div class="text-left font-black text-2xl electric-blue">NEXGEN</div>
-                <div class="flex justify-center space-x-8 text-xl">
-                    <a href="https://www.linkedin.com/in/nexgen-aesthetics-a06640391" class="hover:text-electric-blue transition-all"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://www.instagram.com/nexgenaesthetics.agency/" class="hover:text-electric-blue transition-all"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.facebook.com/share/1D5XAAqeXV/" class="hover:text-electric-blue transition-all"><i class="fab fa-facebook-f"></i></a>
-                </div>
-                <div class="md:text-right text-gray-500 text-xs uppercase tracking-widest font-bold">
-                    &copy; 2026 JHELUM, PK. ALL RIGHTS RESERVED.
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-    <script type="text/javascript">
-        window.onload = function() {
-            Calendly.initBadgeWidget({
-                url: 'https://calendly.com/nexgenaesthetics-agency/new-meeting',
-                text: 'Book a Demo',
-                color: '#00d4ff',
-                textColor: '#000000',
-                branding: false
-            });
+            if (main.style.display !== 'none') {
+                main.style.display = 'none';
+                book.style.display = 'block';
+                window.scrollTo(0,0);
+            } else {
+                main.style.display = 'block';
+                book.style.display = 'none';
+            }
         }
     </script>
 </body>
