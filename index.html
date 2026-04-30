@@ -3,218 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nexgen Aesthetics | Premium AI Automation</title>
+    <title>Nexgen Aesthetics | Premium Agency</title>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
-    
     <style>
-        /* Core Theme & Smooth Scroll */
+        * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Space Grotesk', sans-serif;
-            background-color: #050505;
-            color: white;
-            overflow-x: hidden;
-        }
+        body { margin: 0; font-family: 'Space Grotesk', sans-serif; background-color: #050505; color: white; overflow-x: hidden; }
 
-        /* Background Glow Effects */
-        .glow {
-            position: fixed;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(255, 75, 43, 0.1) 0%, transparent 70%);
-            z-index: -1;
-            filter: blur(80px);
-        }
+        /* VIP Theme Colors */
+        :root { --primary: #ff4b2b; --secondary: #ff416c; --glass: rgba(255, 255, 255, 0.03); }
+
+        /* Background Glows */
+        .glow-bg { position: fixed; width: 500px; height: 500px; background: radial-gradient(circle, rgba(255, 75, 43, 0.08) 0%, transparent 70%); z-index: -1; filter: blur(100px); }
 
         /* Navbar */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 8%;
-            background: rgba(5, 5, 5, 0.8);
-            backdrop-filter: blur(10px);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background: rgba(0,0,0,0.8); backdrop-filter: blur(15px); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo { font-size: 22px; font-weight: 700; }
+        .logo span { color: var(--primary); }
 
-        .logo { font-size: 24px; font-weight: 700; letter-spacing: -1px; }
-        .logo span { color: #ff4b2b; }
+        .whatsapp-btn { background: linear-gradient(45deg, #25D366, #128C7E); color: white; padding: 12px 24px; border-radius: 50px; text-decoration: none; font-weight: 600; transition: 0.3s; font-size: 14px; }
 
-        /* VIP WhatsApp Button */
-        .whatsapp-btn {
-            background: linear-gradient(45deg, #25D366, #128C7E);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 14px;
-            transition: 0.3s;
-            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
-        }
-        .whatsapp-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4); }
+        /* Hero Section */
+        .hero { text-align: center; padding: 120px 5% 80px; }
+        .hero h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1.1; margin-bottom: 20px; }
+        .hero h1 span { background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: #888; max-width: 700px; margin: 0 auto 40px; font-size: 1.1rem; }
 
-        /* Hero Section (Khali-pan khatam karne ke liye) */
-        .hero {
-            text-align: center;
-            padding: 120px 5% 60px;
-            max-width: 900px;
-            margin: auto;
-        }
+        .cta-main { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; padding: 18px 40px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 18px; cursor: pointer; border: none; transition: 0.3s; }
+        .cta-main:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(255, 75, 43, 0.4); }
 
-        .hero h1 {
-            font-size: clamp(2.5rem, 8vw, 4.5rem);
-            line-height: 1.1;
-            margin-bottom: 20px;
-            font-weight: 800;
-        }
+        /* Services 2x2 Grid */
+        .services-section { padding: 60px 8%; text-align: center; }
+        .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1000px; margin: 40px auto; }
 
-        .hero h1 span {
-            background: linear-gradient(to right, #ff4b2b, #ff416c);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+        .service-card { background: var(--glass); border: 1px solid rgba(255,75,43,0.1); padding: 50px 30px; border-radius: 24px; transition: 0.4s; backdrop-filter: blur(10px); }
+        .service-card:hover { border-color: var(--primary); transform: translateY(-10px); background: rgba(255,75,43,0.05); }
+        .service-card h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.5rem; }
+        .service-card p { color: #aaa; font-size: 0.95rem; line-height: 1.6; }
 
-        .hero p {
-            color: #888;
-            font-size: clamp(1rem, 2vw, 1.25rem);
-            margin-bottom: 40px;
-            line-height: 1.6;
-        }
+        /* Modal (Form Popup) */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); backdrop-filter: blur(10px); }
+        .modal-content { position: relative; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 500px; background: #000; border: 1px solid var(--primary); border-radius: 24px; overflow: hidden; box-shadow: 0 0 50px rgba(255,75,43,0.3); }
+        .close-modal { position: absolute; right: 20px; top: 15px; color: white; font-size: 30px; cursor: pointer; z-index: 10; }
 
-        /* 4 Photromic Glass Cards Grid */
-        .grid-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
-            padding: 0 8% 80px;
-        }
+        iframe { width: 100%; height: 700px; border: none; }
 
-        .glass-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 75, 43, 0.1);
-            padding: 40px 30px;
-            border-radius: 24px;
-            text-align: left;
-            transition: 0.4s ease;
-            backdrop-filter: blur(10px);
-        }
-
-        .glass-card:hover {
-            transform: translateY(-10px);
-            border-color: #ff4b2b;
-            background: rgba(255, 75, 43, 0.05);
-            box-shadow: 0 20px 40px rgba(255, 75, 43, 0.1);
-        }
-
-        .glass-card h3 { color: #ff4b2b; margin-bottom: 15px; font-size: 22px; }
-        .glass-card p { color: #aaa; line-height: 1.5; font-size: 15px; }
-
-        /* Form Container (No Preview Blocked) */
-        .form-section {
-            padding: 80px 5%;
-            background: rgba(255, 75, 43, 0.02);
-            text-align: center;
-        }
-
-        .form-wrapper {
-            max-width: 600px;
-            margin: auto;
-            border-radius: 30px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 75, 43, 0.3);
-            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
-            background: #000;
-        }
-
-        iframe {
-            width: 100%;
-            height: 750px;
-            border: none;
-            display: block;
-        }
-
-        /* Footer & Socials */
-        footer {
-            padding: 60px 8% 30px;
-            text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .social-links { margin-bottom: 20px; }
-        .social-links a {
-            color: #666;
-            text-decoration: none;
-            margin: 0 15px;
-            font-size: 14px;
-            transition: 0.3s;
-        }
-        .social-links a:hover { color: #ff4b2b; }
+        /* Footer */
+        footer { padding: 80px 8% 40px; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-links { margin-bottom: 30px; }
+        .footer-links a { color: #666; text-decoration: none; margin: 0 20px; font-size: 15px; transition: 0.3s; }
+        .footer-links a:hover { color: var(--primary); }
 
         /* Mobile Adjustments */
         @media (max-width: 768px) {
-            nav { padding: 15px 5%; }
-            .hero { padding-top: 80px; }
-            iframe { height: 800px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
         }
     </style>
 </head>
 <body>
 
-    <div class="glow" style="top: 0; left: 0;"></div>
-    <div class="glow" style="bottom: 0; right: 0;"></div>
+    <div class="glow-bg" style="top: -100px; right: -100px;"></div>
+    <div class="glow-bg" style="bottom: -100px; left: -100px;"></div>
 
     <nav>
         <div class="logo">NEXGEN<span>AESTHETICS</span></div>
-        <a href="https://wa.me/923111042311" class="whatsapp-btn" target="_blank">WhatsApp Us</a>
+        <a href="https://wa.me/923111042311" class="whatsapp-btn" target="_blank">Connect via WhatsApp</a>
     </nav>
 
-    <header class="hero">
-        <h1>Automate Your Clinic. <br><span>Scale Exponentially.</span></h1>
-        <p>We craft high-end AI booking systems and custom CRM solutions for premium aesthetic clinics. Stop the manual hustle—let your business run on autopilot.</p>
-        <a href="#booking" style="background: white; color: black; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: bold; transition: 0.3s;">Start Your Journey</a>
-    </header>
+    <section class="hero">
+        <h1>Scale Your Clinic With <br><span>Elite Automation.</span></h1>
+        <p>Expertly crafted AI booking systems and CRM management for premium aesthetic businesses. Focus on your craft, we'll handle the systems.</p>
+        <button class="cta-main" onclick="openModal()">Book Discovery Call</button>
+    </section>
 
-    <section class="grid-container">
-        <div class="glass-card">
-            <h3>AI Booking</h3>
-            <p>Smart 24/7 appointment scheduling that syncs directly with your Google Calendar.</p>
-        </div>
-        <div class="glass-card">
-            <h3>Lead CRM</h3>
-            <p>Automated database management for every patient that visits your website.</p>
-        </div>
-        <div class="glass-card">
-            <h3>Email Flow</h3>
-            <p>Professional auto-responses and follow-ups to keep your clients engaged.</p>
-        </div>
-        <div class="glass-card">
-            <h3>Custom UI</h3>
-            <p>Glassmorphism based high-end designs tailored for the beauty & aesthetic industry.</p>
+    <section class="services-section">
+        <h2 style="font-size: 2rem; margin-bottom: 10px;">Our Specialized <span style="color:var(--primary)">Services</span></h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>AI Booking</h3>
+                <p>High-end 24/7 smart scheduling system that qualifies leads before they book.</p>
+            </div>
+            <div class="service-card">
+                <h3>Lead CRM</h3>
+                <p>Never lose a patient. Automated tracking and management of every single lead.</p>
+            </div>
+            <div class="service-card">
+                <h3>Auto Flows</h3>
+                <p>Intelligent email and notification sequences that keep patients coming back.</p>
+            </div>
+            <div class="service-card">
+                <h3>Custom UI</h3>
+                <p>Bespoke, high-converting designs tailored for the luxury beauty industry.</p>
+            </div>
         </div>
     </section>
 
-    <section id="booking" class="form-section">
-        <h2 style="margin-bottom: 40px; font-size: 32px;">Secure Your <span style="color: #ff4b2b;">Appointment</span></h2>
-        <div class="form-wrapper">
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
             <iframe src="https://script.google.com/macros/s/AKfycbyVcjTIY8-1NCFlS3qT48ZY18HkusrCxfdG4dLFfBNoHog9n5ffPSqQUUHxqT7qme7EpQ/exec"></iframe>
         </div>
-    </section>
+    </div>
 
     <footer>
-        <div class="social-links">
+        <div class="footer-links">
             <a href="https://www.instagram.com/nexgenaesthetics.agency/" target="_blank">Instagram</a>
             <a href="https://www.facebook.com/share/1D5XAAqeXV/" target="_blank">Facebook</a>
             <a href="https://www.linkedin.com/in/nexgen-aesthetics-a06640391" target="_blank">LinkedIn</a>
-            <a href="mailto:nexgenaesthetics.agency@gmail.com">Email</a>
+            <a href="mailto:nexgenaesthetics.agency@gmail.com">Email Us</a>
         </div>
-        <p style="color: #444; font-size: 12px;">&copy; 2024 Nexgen Aesthetics. All Rights Reserved.</p>
+        <p style="color: #333; font-size: 13px;">&copy; 2026 Nexgen Aesthetics. Engineered for Excellence.</p>
     </footer>
+
+    <script>
+        function openModal() { document.getElementById("bookingModal").style.display = "block"; document.body.style.overflow = "hidden"; }
+        function closeModal() { document.getElementById("bookingModal").style.display = "none"; document.body.style.overflow = "auto"; }
+        window.onclick = function(event) { if (event.target == document.getElementById("bookingModal")) { closeModal(); } }
+    </script>
 
 </body>
 </html>
